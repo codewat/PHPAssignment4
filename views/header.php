@@ -32,6 +32,7 @@ $base_url = $base_url ?? '/PHPAssignment/SportsPro2';
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
                     <a class="nav-link" href="<?= $base_url ?>/index.php">Home</a>
+                    <a class="nav-link" href="<?= $base_url ?>/login.php">Login</a>
                 </li>
             </ul>
         </div>

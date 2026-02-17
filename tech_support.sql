@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Feb 06, 2026 at 05:04 AM
+-- Generation Time: Feb 17, 2026 at 05:07 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -85,7 +85,7 @@ CREATE TABLE `customers` (
 
 INSERT INTO `customers` (`customerID`, `firstName`, `lastName`, `address`, `city`, `state`, `postalCode`, `countryCode`, `phone`, `email`, `passwordHash`) VALUES
 (1, 'Alex', 'Morgan', '10 King St', 'Toronto', 'ON', 'M5H 1A1', 'CA', '416-111-2222', 'alex@example.com', NULL),
-(2, 'Sam', 'Lee', '200 Main Ave', 'New York', 'NY', '14201', 'US', '716-333-4444', 'samlee@email.com', NULL),
+(2, 'Sam Middle', 'Lee', '200 Main Ave', 'New York', 'NY', '14201', 'US', '716-333-4444', 'samlee@email.com', NULL),
 (3, 'Harry', 'Potter', '5 Hogwarts', 'Toronto', 'Ontario', 'L4J5A5', 'CA', '123-456-7890', 'harry@boywholived.com', '');
 
 -- --------------------------------------------------------
@@ -111,7 +111,9 @@ CREATE TABLE `incidents` (
 
 INSERT INTO `incidents` (`incidentID`, `customerID`, `productCode`, `techID`, `dateOpened`, `dateClosed`, `title`, `description`) VALUES
 (1, 1, 'BB10', 1, '2026-01-28 19:52:10', NULL, 'Cannot save league', 'Error appears when saving.'),
-(2, 2, 'SC15', NULL, '2026-01-28 19:52:10', NULL, 'Install issue', 'Setup fails at step 2.');
+(2, 2, 'SC15', NULL, '2026-01-28 19:52:10', NULL, 'Install issue', 'Setup fails at step 2.'),
+(3, 1, 'BB10', NULL, '2026-02-13 03:33:59', NULL, 'testing', 'test'),
+(4, 1, 'BB10', NULL, '2026-02-13 03:34:14', NULL, 'testing', 'testing');
 
 -- --------------------------------------------------------
 
@@ -131,6 +133,7 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`productCode`, `name`, `version`, `releaseDate`) VALUES
+('AA1', 'First', '1', '2026-02-04'),
 ('BB10', 'Baseball Pro', '1.0', '2025-09-01'),
 ('SC15', 'Soccer Pro', '1.5', '2025-06-15');
 
@@ -152,10 +155,9 @@ CREATE TABLE `registrations` (
 --
 
 INSERT INTO `registrations` (`registrationID`, `customerID`, `productCode`, `registrationDate`) VALUES
-(1, 1, 'BB10', '2026-01-28 19:52:10'),
-(2, 2, 'SC15', '2026-01-28 19:52:10'),
-(3, 2, 'BB10', '2026-02-01 00:00:00'),
-(4, 1, 'SC15', '2026-02-01 00:00:00');
+(20, 2, 'BB10', '2026-02-13 03:11:20'),
+(21, 2, 'AA1', '2026-02-13 03:11:25'),
+(22, 2, 'SC15', '2026-02-13 03:11:29');
 
 -- --------------------------------------------------------
 
@@ -227,6 +229,7 @@ ALTER TABLE `products`
 ALTER TABLE `registrations`
   ADD PRIMARY KEY (`registrationID`),
   ADD UNIQUE KEY `uq_customer_product` (`customerID`,`productCode`),
+  ADD UNIQUE KEY `uniq_customer_product` (`customerID`,`productCode`),
   ADD KEY `fk_reg_product` (`productCode`);
 
 --
@@ -256,13 +259,13 @@ ALTER TABLE `customers`
 -- AUTO_INCREMENT for table `incidents`
 --
 ALTER TABLE `incidents`
-  MODIFY `incidentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `incidentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `registrations`
 --
 ALTER TABLE `registrations`
-  MODIFY `registrationID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `registrationID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `technicians`

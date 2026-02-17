@@ -40,15 +40,15 @@ require __DIR__ . '/views/header.php';
 
 
 
-        <a href="incidents/create_incident.php" class="list-group-item list-group-item-action">
+        <a href="<?= $base_url ?>/incidents/create_incident.php" class="list-group-item list-group-item-action">
             Create Incident
         </a>
 
-        <a href="incidents/assign_incident.php" class="list-group-item list-group-item-action">
+        <a href="<?= $base_url ?>/incidents/assign_incident.php" class="list-group-item list-group-item-action">
             Assign Incident
         </a>
 
-        <a href="incidents/index.php" class="list-group-item list-group-item-action">
+        <a href="<?= $base_url ?>/incidents/display_incidents.php" class="list-group-item list-group-item-action">
             Display Incidents
         </a>
 
